@@ -1,0 +1,21 @@
+# macOS
+.DS_Store
+.CFUserTextEncoding
+
+# Linux / shell
+.bash_history
+.lesshst
+
+# Config utilisateur
+.config/
+.local/
+.mono/
+.android/
+.compose/
+.cups/
+.idlerc
+
+# Sécurité
+config.php
+.env
+.alg
