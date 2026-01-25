@@ -16,6 +16,8 @@
 .idlerc
 
 # Sécurité
+dashboard/includes/config.php.env
+dashboard/includes/dbconfig.php.env
 config.php
 .env
 .alg
