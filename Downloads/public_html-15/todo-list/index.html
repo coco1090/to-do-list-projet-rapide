@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Application To-Do List moderne et responsive - Projet de Corentin Dumontet">
+  <meta name="author" content="Corentin Dumontet">
+  <title>Ma To-Do List | Projet Portfolio</title>
+
+  <!-- Fonts identiques au portfolio -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="../logo.svg">
+</head>
+<body>
+  <!-- Particules de fond (même effet que le portfolio) -->
+  <div class="particles" id="particles"></div>
+
+  <!-- Container principal -->
+  <div class="container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-content">
+        <h1 class="app-title">
+          <span class="gradient-text">Ma To-Do List</span>
+        </h1>
+        <p class="app-subtitle">Organisez vos tâches quotidiennes</p>
+      </div>
+
+      <!-- Theme toggle -->
+      <button class="theme-toggle" id="theme-toggle" aria-label="Changer le thème">
+        <svg class="sun-icon" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"/>
+        </svg>
+        <svg class="moon-icon" fill="currentColor" viewBox="0 0 20 20">
+          <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Main App -->
+    <main class="todo-app">
+      <!-- Input pour ajouter une tâche -->
+      <form class="add-todo-form" id="add-todo-form">
+        <input
+          type="text"
+          class="todo-input"
+          id="todo-input"
+          placeholder="Ajouter une nouvelle tâche..."
+          autocomplete="off"
+          required
+        >
+        <button type="submit" class="btn-add">
+          <svg fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd"/>
+          </svg>
+          Ajouter
+        </button>
+      </form>
+
+      <!-- Filtres -->
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">
+          Toutes <span class="count" id="count-all">0</span>
+        </button>
+        <button class="filter-btn" data-filter="active">
+          Actives <span class="count" id="count-active">0</span>
+        </button>
+        <button class="filter-btn" data-filter="completed">
+          Terminées <span class="count" id="count-completed">0</span>
+        </button>
+      </div>
+
+      <!-- Liste des tâches -->
+      <ul class="todo-list" id="todo-list">
+        <!-- Les tâches seront ajoutées ici dynamiquement -->
+      </ul>
+
+      <!-- Message vide -->
+      <div class="empty-state" id="empty-state">
+        <svg class="empty-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+        </svg>
+        <p>Aucune tâche pour le moment</p>
+        <p class="empty-hint">Ajoutez votre première tâche ci-dessus !</p>
+      </div>
+
+      <!-- Footer stats -->
+      <footer class="todo-footer">
+        <div class="stats">
+          <span class="stat-item">
+            <strong id="total-tasks">0</strong> tâche(s) au total
+          </span>
+          <button class="btn-clear" id="clear-completed">
+            <svg fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd"/>
+            </svg>
+            Supprimer les terminées
+          </button>
+        </div>
+      </footer>
+    </main>
+
+    <!-- Bouton retour portfolio -->
+    <a href="../index.php#projets" class="btn-back">
+      <svg fill="currentColor" viewBox="0 0 20 20">
+        <path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd"/>
+      </svg>
+      Retour au portfolio
+    </a>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="app.js"></script>
+</body>
+</html>
